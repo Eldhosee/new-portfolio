@@ -1,0 +1,509 @@
+:root {
+  --bg: #0A0A0A;
+  --fg: #F4F4EE;
+  --lime: #C8FF00;
+  --muted: #8E8E85;
+  --line: #232320;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep each part of the hero name intact at every viewport width. */
+.no-split-name,
+.no-split-name > .whitespace-nowrap {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+}
+
+.no-split-name {
+  font-size: clamp(2rem, 10.8vw, 11.8rem) !important;
+  line-height: 0.86;
+}
+
+@media (max-width: 380px) {
+  .no-split-name {
+    font-size: clamp(1.9rem, 10.4vw, 2.5rem) !important;
+    letter-spacing: -0.055em;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 640px) {
+  .no-split-name {
+    font-size: clamp(2.35rem, 10.8vw, 4.3rem) !important;
+  }
+}
+
+
+/* Hero identity: keep the name on two distinct lines, then show the role. */
+#hero-line-1 .no-split-name,
+#hero-line-2 .no-split-name {
+  width: max-content;
+  max-width: 100%;
+}
+#hero-line-3 .reveal-inner {
+  max-width: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  #hero-line-3 .reveal-inner {
+    white-space: normal;
+    font-size: clamp(1.75rem, 8vw, 2.7rem);
+  }
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--bg);
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(244, 244, 238, 0.9) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Scroll progress hairline */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--lime);
+  z-index: 120;
+  transition: width 0.06s linear;
+}
+
+/* Custom magnetic cursor (desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+  #cursor-dot,
+  #cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 200;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+  }
+  #cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--lime);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+  #cursor-ring {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(200, 255, 0, 0.65);
+    transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  }
+  #cursor-ring.active {
+    width: 68px;
+    height: 68px;
+    background: rgba(200, 255, 0, 0.14);
+    border-color: var(--lime);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #cursor-dot, #cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Editorial reveal choreography */
+.reveal-mask {
+  overflow: visible;
+  clip-path: inset(-0.12em 0 -0.12em 0);
+}
+.reveal-mask > .reveal-inner {
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+}
+.reveal-mask.in-view > .reveal-inner {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-fade.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee Ticker */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* TCS Pipeline Packet Animation */
+@keyframes packet-flow-vertical {
+  0% { top: -8px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: calc(100% + 4px); opacity: 0; }
+}
+@keyframes packet-flow-horizontal {
+  0% { left: -8px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% + 4px); opacity: 0; }
+}
+
+.packet-v {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 0 14px var(--lime);
+  animation: packet-flow-vertical 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.packet-h {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 0 14px var(--lime);
+  animation: packet-flow-horizontal 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Spinning kinetic scroll badge */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+/* Shopizer race bar */
+@keyframes race-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.race-pulse {
+  animation: race-pulse 1.2s ease-in-out infinite;
+}
+
+/* Constellation nodes */
+.constellation-node {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.constellation-node.dimmed {
+  opacity: 0.24;
+}
+.constellation-node.highlighted {
+  transform: scale(1.06);
+  border-color: var(--lime);
+  color: var(--lime);
+  background: rgba(200, 255, 0, 0.08);
+}
+.constellation-line {
+  transition: stroke 0.28s ease, opacity 0.28s ease, stroke-width 0.28s ease;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  opacity: 0;
+  z-index: 180;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Shopizer Interactive Terminal UI */
+@keyframes terminal-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.terminal-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background-color: var(--lime);
+  vertical-align: -0.15em;
+  margin-left: 3px;
+  animation: terminal-blink 0.9s steps(1) infinite;
+}
+.terminal-line {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.terminal-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.terminal-shell {
+  transition: opacity 0.18s ease;
+}
+.terminal-shell.switching {
+  opacity: 0.45;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+
+/* Mobile-first compact interaction layouts for TCS and Shopizer */
+@media (max-width: 767px) {
+  /* TCS: replace the tall pipeline with compact stage selectors. */
+  #tcs .mt-14 {
+    margin-top: 1.5rem;
+    gap: 1.25rem;
+  }
+  #tcs-pipeline {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  #tcs-pipeline > div[aria-hidden="true"] {
+    display: none !important;
+  }
+  #tcs-pipeline [data-tcs-idx] {
+    min-width: 0;
+    min-height: 76px;
+    padding: 0.65rem 0.45rem;
+    border-radius: 0.85rem;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    flex-direction: column;
+  }
+  #tcs-pipeline [data-tcs-idx] > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  #tcs-pipeline [data-tcs-idx] > div > div {
+    min-width: 0;
+  }
+  #tcs-pipeline [data-tcs-idx] > div > div > span:first-child {
+    font-size: 0.68rem;
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  #tcs-pipeline [data-tcs-idx] > div > div > span:last-child,
+  #tcs-pipeline [data-tcs-idx] > span:last-child {
+    display: none;
+  }
+  #tcs-detail-panel {
+    padding-top: 0.15rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  #tcs-detail-panel .tcs-mobile-extra {
+    margin-top: 0.8rem;
+  }
+  #tcs-detail-panel .tcs-mobile-extra summary {
+    color: var(--lime);
+    font: 600 0.68rem 'JetBrains Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+  #tcs-detail-panel .tcs-mobile-extra summary::-webkit-details-marker { display: none; }
+  #tcs-detail-panel .tcs-mobile-extra summary::after { content: ' +'; }
+  #tcs-detail-panel .tcs-mobile-extra[open] summary::after { content: ' −'; }
+  #tcs-detail-panel .tcs-mobile-extra p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-top: 0.5rem;
+  }
+
+  /* Shopizer: horizontal stage rail, concise terminal first, visual below. */
+  #shopizer .py-6.border-b.border-line {
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  #shopizer .py-6.border-b.border-line > div:first-child {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+  }
+  #shopizer .py-6.border-b.border-line > div:first-child > span {
+    font-size: 0.62rem;
+    margin-right: 0;
+  }
+  #shopizer-recruiter-btn,
+  #shopizer-engineer-btn {
+    min-width: 0;
+    padding: 0.6rem 0.45rem;
+    font-size: 0.58rem;
+    line-height: 1.25;
+    letter-spacing: .035em;
+    white-space: normal;
+  }
+  #simulate-race-btn {
+    align-self: flex-start;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.62rem;
+  }
+  #shopizer .mt-10.grid {
+    margin-top: 1.1rem;
+    gap: 1rem;
+  }
+  #shopizer-steps {
+    display: flex !important;
+    flex-direction: row;
+    gap: 0.45rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border: 0;
+    padding: 0.15rem 0 0.55rem;
+    margin-right: -1.25rem;
+    padding-right: 1.25rem;
+  }
+  #shopizer-steps::-webkit-scrollbar { display: none; }
+  #shopizer-steps [data-shop-idx] {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 175px;
+    min-height: 42px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #shopizer-steps [data-shop-idx] > div { gap: 0.45rem; }
+  #shopizer-steps [data-shop-idx] > div > span:last-child {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+  #shopizer-steps [data-shop-idx] > span:last-child { display: none; }
+  #shopizer .mt-10.grid > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  #shopizer-terminal { order: -1; border-radius: 1rem; }
+  #shopizer-terminal > div:first-child { padding: 0.65rem 0.8rem; }
+  #shopizer-terminal > div:last-child {
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    padding: 0.9rem;
+    font-size: 0.7rem;
+    line-height: 1.55;
+  }
+  #terminal-output { gap: 0.45rem; }
+  #terminal-output .terminal-line { gap: 0.15rem; }
+  #terminal-output .terminal-line > span:first-child {
+    font-size: 0.58rem;
+    letter-spacing: .04em;
+  }
+  #terminal-output .terminal-line > span:last-child { line-height: 1.5; }
+  #shopizer-diagram {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+  #shopizer .relative.w-full.rounded-3xl {
+    min-height: 0;
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  #shopizer .relative.w-full.rounded-3xl #shopizer-diagram > div {
+    gap: 0.65rem;
+  }
+  #shopizer-prev, #shopizer-next { font-size: 0.62rem; }
+}
+
+@media (max-width: 380px) {
+  #tcs-pipeline [data-tcs-idx] { min-height: 70px; padding: 0.55rem 0.35rem; }
+  #tcs-pipeline [data-tcs-idx] > div > div > span:first-child { font-size: 0.62rem; }
+  #shopizer-recruiter-btn, #shopizer-engineer-btn { font-size: 0.54rem; padding-inline: 0.35rem; }
+  #shopizer-steps [data-shop-idx] { padding: 0.55rem 0.65rem; }
+}
+
+
+/* Footer headline: keep TOGETHER on one line without viewport overflow. */
+#contact .footer-together {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(2rem, 10.2vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  overflow: visible;
+}
+@media (max-width: 380px) {
+  #contact .footer-together {
+    font-size: clamp(1.85rem, 9.7vw, 2.35rem);
+    letter-spacing: -0.07em;
+  }
+}

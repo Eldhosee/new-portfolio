@@ -1,0 +1,437 @@
+{
+  "contactEmail": "eldhoseiypeparavatty@gmail.com",
+  "briefData": {
+    "recruiter": [
+      {
+        "label": "Proven Experience",
+        "text": "2.3 years as a System Engineer at Tata Consultancy Services building production event-driven notification services."
+      },
+      {
+        "label": "Standout Engineering",
+        "text": "Open-source Shopizer contributor solving checkout race conditions and inventory reservation with MySQL concurrency protection."
+      },
+      {
+        "label": "Strong Academic Base",
+        "text": "B.Tech in Information Technology from CUSAT with 8.9 CGPA — disciplined, clear communicator, and ready to contribute."
+      }
+    ],
+    "interviewer": [
+      {
+        "label": "Concurrency & Idempotency",
+        "text": "Hands-on with database-level locking, duplicate event prevention, optional idempotency keys, and payment-state-aware reservation lifecycles."
+      },
+      {
+        "label": "Distributed Reliability",
+        "text": "Designed backward-compatible notification routing, failure recovery paths, exception handling, and automated unit tests for routing logic."
+      },
+      {
+        "label": "Modern Workflow",
+        "text": "Java, Spring Boot, JPA/Hibernate, Kafka, MySQL, plus Claude Certified Developer – Foundations with agentic engineering practices."
+      }
+    ]
+  },
+  "tcsStages": [
+    {
+      "id": "01",
+      "title": "Backend Development",
+      "tag": "Java & Spring",
+      "problem": "Enterprise applications need backend features that fit into established services and workflows.",
+      "approach": "Worked within an existing Java and Spring-based application environment, following the project structure and established engineering practices.",
+      "contribution": "Contributed to backend feature development and maintenance as part of the engineering team."
+    },
+    {
+      "id": "02",
+      "title": "Reliability & Compatibility",
+      "tag": "Existing Behaviour",
+      "problem": "Changes to established applications must support new requirements without disrupting existing functionality.",
+      "approach": "Focused on predictable application behaviour, appropriate error handling, and compatibility with existing flows.",
+      "contribution": "Contributed to improving reliability and preserving expected behaviour during backend changes."
+    },
+    {
+      "id": "03",
+      "title": "Validation & Testing",
+      "tag": "Quality Assurance",
+      "problem": "Backend changes need to be verified before they can be considered dependable.",
+      "approach": "Used automated unit tests and focused validation to check expected application behaviour.",
+      "contribution": "Developed and maintained tests for the areas I worked on."
+    }
+  ],
+  "shopizerStages": [
+    {
+      "id": "01",
+      "slug": "overselling-problem",
+      "title": "The Overselling Problem",
+      "status": "1 Item Left in Stock",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Two customers click \"Buy Now\" on the <span class=\"text-lime\">final remaining unit</span> at the same moment."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "Without protection, both orders can succeed for a single item, causing <span class=\"text-lime\">overselling</span> and fulfillment failures."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Modeled the checkout flow so inventory claims remain accurate under <span class=\"text-lime\">simultaneous demand</span>."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "INTERNAL",
+          "text": "Read-then-write checkout flows without transactional isolation allow concurrent reads to observe <span class=\"text-lime\">stock=1</span>."
+        },
+        {
+          "key": "APPROACH",
+          "text": "Both threads pass validation before either decrement commits, driving inventory negative or oversold."
+        },
+        {
+          "key": "CONCURRENCY",
+          "text": "Unserialized reads create a classic <span class=\"text-lime\">check-then-act race condition</span> on the final unit."
+        },
+        {
+          "key": "DB / STATE",
+          "text": "Requires enforcing inventory invariants at the <span class=\"text-lime\">MySQL transaction boundary</span> rather than in memory."
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "competing-requests",
+      "title": "Two Competing Requests",
+      "status": "Race Condition Detected",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Request A and Request B arrive at the checkout API at the exact same time for the <span class=\"text-lime\">same product SKU</span>."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "Burst traffic turns rare timing gaps into real <span class=\"text-lime\">double-claim bugs</span> during high-demand checkouts."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Isolated the contention point so competing checkout threads are handled <span class=\"text-lime\">deterministically</span>."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "INTERNAL",
+          "text": "Concurrent HTTP threads enter the checkout service layer targeting the <span class=\"text-lime\">same MySQL inventory row</span>."
+        },
+        {
+          "key": "APPROACH",
+          "text": "Trace the overlapping execution window between stock lookup and order/reservation persistence."
+        },
+        {
+          "key": "CONCURRENCY",
+          "text": "Standard optimistic assumptions break under <span class=\"text-lime\">burst contention</span> unless competing writes are serialized."
+        },
+        {
+          "key": "DB / STATE",
+          "text": "Contention must be resolved where writes commit so only one thread wins the <span class=\"text-lime\">final unit</span>."
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "inventory-reservation",
+      "title": "Inventory Reservation",
+      "status": "Reservation Created",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Deducting inventory only at payment completion leaves stock exposed while a customer is still checking out."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "A clear <span class=\"text-lime\">checkout-time hold</span> prevents another buyer from grabbing the item mid-checkout."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Introduced inventory reservations with an expiry window while keeping <span class=\"text-lime\">legacy clients</span> working."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "INTERNAL",
+          "text": "Separates <span class=\"text-lime\">reserved stock</span> from available stock throughout the checkout attempt."
+        },
+        {
+          "key": "APPROACH",
+          "text": "Checkout-time reservation lifecycle tracks quantity held per attempt with an explicit expiry window."
+        },
+        {
+          "key": "CONCURRENCY",
+          "text": "Reduces the ambiguous window between checkout initiation and final payment confirmation."
+        },
+        {
+          "key": "COMPATIBILITY",
+          "text": "Designed to preserve <span class=\"text-lime\">backward compatibility</span> for existing/legacy checkout clients."
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "db-concurrency-protection",
+      "title": "DB Concurrency Protection",
+      "status": "Serialized Lock Active",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Application-level checks alone cannot stop two concurrent servers or threads from claiming the same item."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "The database must act as the <span class=\"text-lime\">single source of truth</span> for available inventory."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Only the first valid request acquires the lock and reserves the item; the second is <span class=\"text-lime\">cleanly rejected</span>."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "INTERNAL",
+          "text": "Competing checkout transactions are serialized at the <span class=\"text-lime\">MySQL row/constraint boundary</span>."
+        },
+        {
+          "key": "APPROACH",
+          "text": "Database-level concurrency protection ensures atomic claim-and-decrement semantics."
+        },
+        {
+          "key": "CONCURRENCY",
+          "text": "Deterministically prevents <span class=\"text-lime\">double claims</span> even when requests execute in parallel."
+        },
+        {
+          "key": "DB / STATE",
+          "text": "After Request A commits, AVAILABLE moves to <span class=\"text-lime\">0</span> and RESERVED moves to <span class=\"text-lime\">1</span>; Request B sees out-of-stock."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "idempotency-retries",
+      "title": "Idempotency & Retries",
+      "status": "Duplicate Blocked",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Slow networks or impatient clicks cause customers to retry the same checkout request."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "Without retry protection, a single buyer can accidentally create <span class=\"text-lime\">duplicate reservations</span>."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Repeated requests with the same key return the <span class=\"text-lime\">existing reservation</span> instead of reserving twice."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "INTERNAL",
+          "text": "Incoming checkout attempts may carry an optional <span class=\"text-lime\">Idempotency-Key</span> header."
+        },
+        {
+          "key": "APPROACH",
+          "text": "Lookup existing reservation state for the key before attempting to allocate new inventory."
+        },
+        {
+          "key": "RETRY HANDLING",
+          "text": "Replayed requests with the same key safely return the <span class=\"text-lime\">existing hold</span> without double-reserving."
+        },
+        {
+          "key": "COMPATIBILITY",
+          "text": "Key remains optional so older/legacy clients continue operating without breaking changes."
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "payment-state-transitions",
+      "title": "Payment-State Transitions",
+      "status": "State Machine Enforced",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Held inventory must stay accurate whether a customer finishes paying, cancels, or times out."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "Stuck holds lock up valid stock; premature releases cause <span class=\"text-lime\">overselling</span>."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Linked reservation states directly to payment outcomes so unpaid stock returns to the <span class=\"text-lime\">available pool</span>."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "INTERNAL",
+          "text": "Payment-state-aware lifecycle: <span class=\"text-lime\">PENDING → RESERVED → PAID</span> (committed)."
+        },
+        {
+          "key": "APPROACH",
+          "text": "Failed or timed-out checkouts transition to <span class=\"text-lime\">EXPIRED / RELEASED</span>."
+        },
+        {
+          "key": "DB / STATE",
+          "text": "Releasing a reservation restores inventory cleanly for subsequent buyers."
+        },
+        {
+          "key": "CONCURRENCY",
+          "text": "State transitions are guarded so a single reservation cannot be both committed and released."
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "slug": "testing-scenarios",
+      "title": "Testing Scenarios",
+      "status": "Verified Scenarios",
+      "recruiter": [
+        {
+          "key": "PROBLEM",
+          "text": "Concurrency and retry logic are easy to break during future changes without targeted tests."
+        },
+        {
+          "key": "WHY IT MATTERS",
+          "text": "Every critical edge case needs repeatable verification to prevent <span class=\"text-lime\">regressions</span>."
+        },
+        {
+          "key": "ACHIEVED",
+          "text": "Covered parallel final-unit checkouts, idempotency replays, expiry recovery, and <span class=\"text-lime\">backward compatibility</span>."
+        }
+      ],
+      "engineer": [
+        {
+          "key": "CONCURRENCY TEST",
+          "text": "Simultaneous final-unit checkout contention verifies <span class=\"text-lime\">only 1 claim succeeds</span>."
+        },
+        {
+          "key": "IDEMPOTENCY TEST",
+          "text": "Duplicate Idempotency-Key replays confirm <span class=\"text-lime\">no duplicate inventory hold</span> is created."
+        },
+        {
+          "key": "EXPIRY TEST",
+          "text": "Unpaid/expired reservations verify inventory returns cleanly to the <span class=\"text-lime\">available pool</span>."
+        },
+        {
+          "key": "COMPAT TEST",
+          "text": "Regression checks ensure legacy checkout clients continue working without modification."
+        }
+      ]
+    }
+  ],
+  "skillItems": [
+    {
+      "name": "Java",
+      "cat": "Backend",
+      "desc": "Core language for production backend services, concurrency, and OOP design."
+    },
+    {
+      "name": "Spring Boot",
+      "cat": "Backend",
+      "desc": "Primary framework for REST APIs, microservices, and event-driven services."
+    },
+    {
+      "name": "SQL",
+      "cat": "Messaging & Data",
+      "desc": "Relational querying, schema discipline, and transaction reasoning."
+    },
+    {
+      "name": "REST APIs",
+      "cat": "Backend",
+      "desc": "Backward-compatible API contracts and clean error handling."
+    },
+    {
+      "name": "Spring Data JPA",
+      "cat": "Backend",
+      "desc": "Repository abstractions and transactional persistence mapping."
+    },
+    {
+      "name": "Hibernate",
+      "cat": "Backend",
+      "desc": "ORM lifecycle management and database interaction tuning."
+    },
+    {
+      "name": "Apache Kafka",
+      "cat": "Messaging & Data",
+      "desc": "Event-driven messaging, routing, and asynchronous decoupling."
+    },
+    {
+      "name": "MySQL",
+      "cat": "Messaging & Data",
+      "desc": "Relational database used for transactional & concurrency protection."
+    },
+    {
+      "name": "Elasticsearch",
+      "cat": "Messaging & Data",
+      "desc": "Search and indexing support for fast document retrieval."
+    },
+    {
+      "name": "OOP",
+      "cat": "Core Concepts",
+      "desc": "Maintainable domain modeling and modular architecture."
+    },
+    {
+      "name": "Concurrency",
+      "cat": "Core Concepts",
+      "desc": "Race condition prevention, locking strategies, and safe retries."
+    },
+    {
+      "name": "Microservices",
+      "cat": "Core Concepts",
+      "desc": "Service boundaries, contracts, and independent evolution."
+    },
+    {
+      "name": "Event-Driven Architecture",
+      "cat": "Core Concepts",
+      "desc": "Idempotency, duplicate prevention, and failure recovery pipelines."
+    },
+    {
+      "name": "Claude Code",
+      "cat": "AI-Assisted Engineering",
+      "desc": "Agentic development workflows for rapid, verified iteration."
+    },
+    {
+      "name": "Agentic Workflows",
+      "cat": "AI-Assisted Engineering",
+      "desc": "Structured task decomposition and subagent coordination."
+    },
+    {
+      "name": "AI-Assisted Code Review",
+      "cat": "AI-Assisted Engineering",
+      "desc": "Automated review support paired with engineering judgment."
+    },
+    {
+      "name": "Git",
+      "cat": "Tools",
+      "desc": "Version control, branching, and open-source collaboration."
+    },
+    {
+      "name": "Maven",
+      "cat": "Tools",
+      "desc": "Build automation and dependency lifecycle management."
+    },
+    {
+      "name": "Postman",
+      "cat": "Tools",
+      "desc": "API exploration, contract verification, and request testing."
+    },
+    {
+      "name": "Insomnia",
+      "cat": "Tools",
+      "desc": "Lightweight REST client for rapid endpoint debugging."
+    }
+  ],
+  "categories": [
+    "All",
+    "Backend",
+    "Messaging & Data",
+    "Core Concepts",
+    "AI-Assisted Engineering",
+    "Tools"
+  ]
+}

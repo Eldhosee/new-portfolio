@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eldhose Iype — System Engineer | Java Developer</title>
+  <meta name="description" content="Portfolio of Eldhose Iype — System Engineer and Java Developer with experience in Java, Spring Boot, REST APIs, and enterprise applications. Kerala, India." />
+
+  <!-- Google Fonts: Syne (Display Sans), Instrument Serif (Editorial Italic), JetBrains Mono (Technical) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0A0A0A',
+            surface: '#111111',
+            bone: '#F4F4EE',
+            lime: '#C8FF00',
+            muted: '#8E8E85',
+            line: '#232320',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-void text-bone antialiased selection:bg-lime selection:text-void">
+
+  <!-- Grain texture & Scroll progress -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="bg-bone text-void px-5 py-3 rounded-full font-mono text-xs sm:text-sm font-semibold shadow-2xl border border-void/10 flex items-center gap-2.5">
+    <span class="inline-block w-2.5 h-2.5 rounded-full bg-lime border border-void/40"></span>
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
+
+  <!-- Minimal Floating Top Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 sm:py-5 pointer-events-none">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+      <!-- Monogram -->
+      <a href="#hero" class="pointer-events-auto magnetic inline-flex items-center justify-center w-11 h-11 rounded-full bg-void/80 backdrop-blur-md border border-line text-bone hover:border-lime hover:text-lime transition-colors font-display font-extrabold text-sm tracking-tight" aria-label="Eldhose Iype Home">
+        EI
+      </a>
+
+      <!-- Anchor Navigation -->
+      <nav aria-label="Primary Navigation" class="pointer-events-auto hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full bg-void/75 backdrop-blur-md border border-line">
+        <a href="#shopizer" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-widest text-bone/80 hover:text-void hover:bg-lime transition-all">Work</a>
+        <a href="#tcs" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-widest text-bone/80 hover:text-void hover:bg-lime transition-all">TCS</a>
+        <a href="#skills" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-widest text-bone/80 hover:text-void hover:bg-lime transition-all">Stack</a>
+        <a href="#journey" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-widest text-bone/80 hover:text-void hover:bg-lime transition-all">Journey</a>
+      </nav>
+
+      <!-- Magnetic CTA -->
+      <a href="#contact" class="pointer-events-auto magnetic inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-lime text-void font-mono text-xs font-semibold uppercase tracking-widest hover:bg-bone transition-colors shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-void"></span>
+        Let's Talk
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         SECTION 1: HERO — Brutalist Editorial Poster (Asymmetric)
+    ========================================================== -->
+    <section id="hero" class="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-14 px-5 sm:px-10 lg:px-14 overflow-hidden">
+      <!-- Background ambient index number -->
+      <div class="absolute right-[-4vw] top-[14vh] font-display font-extrabold text-[28vw] leading-none text-bone/[0.025] select-none pointer-events-none" aria-hidden="true">
+        01
+      </div>
+
+      <!-- Top micro-editorial cue -->
+      <div class="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-lime flex items-center gap-2.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-lime"></span>
+          System Engineer · Java Developer
+        </p>
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-bone/70">
+          Kochi, Kerala, India · Open to Opportunities
+        </p>
+      </div>
+
+      <!-- Massive Edge-to-Edge Mixed Typography -->
+      <div class="max-w-[1440px] w-full mx-auto my-auto py-8 sm:py-12 relative">
+        <h1 class="sr-only">Eldhose Iype — System Engineer and Java Developer</h1>
+
+        <div id="hero-line-1" class="reveal-mask will-change-transform">
+          <div class="reveal-inner no-split-name font-display font-extrabold uppercase text-[clamp(2rem,10.8vw,11.8rem)] leading-[0.86] tracking-[-0.045em] text-bone">
+            <span class="whitespace-nowrap">ELDHOSE</span>
+          </div>
+        </div>
+
+        <div id="hero-line-2" class="reveal-mask will-change-transform -mt-[0.14em] sm:-mt-[0.18em] relative z-10">
+          <div class="reveal-inner no-split-name font-display font-extrabold uppercase text-[clamp(2rem,10.8vw,11.8rem)] leading-[0.86] tracking-[-0.045em] text-bone">
+            <span class="whitespace-nowrap">IYPE</span>
+          </div>
+        </div>
+
+        <div id="hero-line-3" class="reveal-mask will-change-transform -mt-[0.02em] flex items-center justify-between flex-wrap gap-6">
+          <div class="reveal-inner font-serif italic font-normal text-[clamp(1.9rem,5.8vw,6rem)] leading-[0.98] tracking-[-0.025em] text-lime">
+            Java Developer
+          </div>
+
+          <!-- Resume download -->
+          <a href="Eldhose_Iype_Resume.pdf" download class="resume-link magnetic hidden sm:inline-flex items-center gap-3 mb-8 px-5 py-3 border border-lime/60 text-lime rounded-full font-mono text-xs uppercase tracking-widest hover:bg-lime hover:text-void transition-all">
+            <span>Download Resume</span><span aria-hidden="true">↓</span>
+          </a>
+
+          <!-- Kinetic Circular Badge -->
+          <a href="#manifesto" aria-label="Scroll to Manifesto" class="magnetic hidden sm:flex relative items-center justify-center w-28 h-28 lg:w-32 lg:h-32 mb-2 mr-2 group">
+            <svg class="spin-slow w-full h-full" viewBox="0 0 120 120">
+              <defs>
+                <path id="circlePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="#F4F4EE" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="2.8">
+                <textPath href="#circlePath">
+                  SCROLL TO EXPLORE · JAVA · KAFKA ·
+                </textPath>
+              </text>
+            </svg>
+            <span class="absolute text-lime text-2xl transition-transform duration-300 group-hover:translate-y-1">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="max-w-[1440px] w-full mx-auto pt-5 sm:hidden">
+        <a href="Eldhose_Iype_Resume.pdf" download class="inline-flex items-center gap-3 px-5 py-3 border border-lime/60 text-lime rounded-full font-mono text-xs uppercase tracking-widest">
+          Download Resume <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Recruiter 10-Second Clarity Strip (Asymmetric, NOT boxes) -->
+      <div class="max-w-[1440px] w-full mx-auto pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div>
+          <span class="block font-mono text-xs uppercase tracking-widest text-muted mb-1">Role & Base</span>
+          <p class="font-display font-semibold text-base sm:text-lg text-bone">System Engineer · Java Developer</p>
+        </div>
+        <div>
+          <span class="block font-mono text-xs uppercase tracking-widest text-muted mb-1">Experience</span>
+          <p class="font-display font-semibold text-base sm:text-lg text-bone">2.3 Yrs @ Tata Consultancy Services</p>
+        </div>
+        <div>
+          <span class="block font-mono text-xs uppercase tracking-widest text-muted mb-1">Education</span>
+          <p class="font-display font-semibold text-base sm:text-lg text-bone">B.Tech IT, CUSAT · <span class="text-lime">8.9 CGPA</span></p>
+        </div>
+        <div>
+          <span class="block font-mono text-xs uppercase tracking-widest text-muted mb-1">Core Focus</span>
+          <p class="font-display font-semibold text-base sm:text-lg text-bone">Event-Driven · Concurrency · Kafka</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 2: RECRUITER MANIFESTO — Kinetic Band + View Toggle
+    ========================================================== -->
+    <section id="manifesto" class="relative w-full border-y border-line bg-surface overflow-hidden">
+      <!-- Giant scrolling ticker -->
+      <div class="w-full py-4 sm:py-5 border-b border-line bg-lime text-void overflow-hidden select-none" aria-hidden="true">
+        <div class="marquee-track flex items-center gap-10 font-display font-extrabold uppercase text-2xl sm:text-4xl tracking-tight">
+          <span>Java</span><span class="font-serif italic font-normal">×</span>
+          <span>Spring Boot</span><span class="font-serif italic font-normal">×</span>
+          <span>Apache Kafka</span><span class="font-serif italic font-normal">×</span>
+          <span>Concurrency Control</span><span class="font-serif italic font-normal">×</span>
+          <span>Idempotency</span><span class="font-serif italic font-normal">×</span>
+          <span>Event-Driven Systems</span><span class="font-serif italic font-normal">×</span>
+          <span>MySQL</span><span class="font-serif italic font-normal">×</span>
+          <!-- Duplicate for seamless loop -->
+          <span>Java</span><span class="font-serif italic font-normal">×</span>
+          <span>Spring Boot</span><span class="font-serif italic font-normal">×</span>
+          <span>Apache Kafka</span><span class="font-serif italic font-normal">×</span>
+          <span>Concurrency Control</span><span class="font-serif italic font-normal">×</span>
+          <span>Idempotency</span><span class="font-serif italic font-normal">×</span>
+          <span>Event-Driven Systems</span><span class="font-serif italic font-normal">×</span>
+          <span>MySQL</span><span class="font-serif italic font-normal">×</span>
+        </div>
+      </div>
+
+      <!-- Editorial split statement -->
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 py-20 sm:py-28 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 reveal-fade">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-lime mb-6">02 / The Pitch</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.6rem] leading-[1.08] tracking-[-0.03em] text-bone">
+            I build <span class="font-serif italic font-normal text-lime text-[1.12em]">reliable</span> Java backend systems that handle real-world concurrency, prevent duplicate events, and recover gracefully when things fail.
+          </h2>
+        </div>
+
+        <!-- Interactive Quick Brief Toggle -->
+        <div class="lg:col-span-5 reveal-fade lg:pt-10">
+          <div class="flex flex-wrap items-center gap-2 mb-8 border-b border-line pb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-muted mr-auto">Quick Brief:</span>
+            <button id="brief-recruiter-btn" type="button" class="magnetic px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-lime text-void font-semibold transition-all" aria-pressed="true">
+              Recruiter View
+            </button>
+            <button id="brief-interviewer-btn" type="button" class="magnetic px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider border border-line text-bone/80 hover:border-lime hover:text-lime transition-all" aria-pressed="false">
+              Interviewer View
+            </button>
+          </div>
+
+          <div id="brief-content" class="space-y-6 transition-opacity duration-300">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 3: TCS EXPERIENCE — Interactive Event-Driven Pipeline
+    ========================================================== -->
+    <section id="tcs" class="relative w-full py-24 sm:py-32 px-5 sm:px-10 lg:px-14 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto">
+        <!-- Asymmetric header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-line reveal-fade">
+          <div>
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-lime mb-4">03 / Professional Experience</p>
+            <h2 class="font-display font-extrabold uppercase text-[clamp(2.4rem,6vw,5.2rem)] leading-[0.94] tracking-[-0.03em]">
+              Tata Consultancy <span class="font-serif italic font-normal lowercase text-lime">Services</span>
+            </h2>
+          </div>
+          <div class="lg:text-right space-y-1">
+            <p class="font-display font-semibold text-xl sm:text-2xl text-bone">System Engineer</p>
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-muted">August 2024 – November 2026 · Kochi, Kerala</p>
+            <p class="font-mono text-xs uppercase tracking-wider text-lime/90 pt-1">Enterprise Java Application · Backend Development</p>
+          </div>
+        </div>
+
+        <!-- Interactive Pipeline Stage -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Pipeline Diagram (Left / Top) -->
+          <div class="lg:col-span-5 relative flex flex-col items-stretch">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted mb-5">
+              A high-level view of my engineering contributions ↓
+            </p>
+
+            <div id="tcs-pipeline" class="flex flex-col items-stretch">
+              <!-- Generated by JS for crisp active state + packet animation -->
+            </div>
+          </div>
+
+          <!-- Editorial Detail Readout Panel (Right / Bottom) -->
+          <div class="lg:col-span-7 lg:sticky lg:top-28 border-l-0 lg:border-l border-line lg:pl-12 pt-6 lg:pt-0">
+            <div id="tcs-detail-panel" class="space-y-8 transition-opacity duration-200">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 4: MID-PAGE SECONDARY CONTACT — Light-Mode Inversion
+    ========================================================== -->
+    <section class="relative w-full bg-bone text-void py-20 sm:py-28 px-5 sm:px-10 lg:px-14">
+      <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+        <div class="max-w-3xl reveal-fade">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-void/60 mb-4">04 / Direct Line</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.02] tracking-[-0.03em]">
+            Looking for a <span class="font-serif italic font-normal text-[1.12em]">Java Developer</span> who cares about reliable systems?
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 reveal-fade">
+          <a href="Eldhose_Iype_Resume.pdf" download class="magnetic inline-flex items-center gap-3 px-7 py-4 rounded-full border border-void text-void font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-void hover:text-lime transition-all">
+            <span>Download Resume</span><span aria-hidden="true">↓</span>
+          </a>
+          <button type="button" data-copy-email class="magnetic inline-flex items-center gap-3 px-7 py-4 rounded-full bg-void text-lime font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-lime hover:text-void border border-void transition-all shadow-xl">
+            <span>Copy Email</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <a href="#shopizer" class="magnetic inline-flex items-center gap-2 px-6 py-4 rounded-full border border-void/30 text-void font-mono text-xs sm:text-sm uppercase tracking-widest hover:border-void hover:bg-void/5 transition-all">
+            <span>See Shopizer Lab</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 5: SHOPIZER — Interactive 7-Stage Technical Case Study
+    ========================================================== -->
+    <section id="shopizer" class="relative w-full py-24 sm:py-32 px-5 sm:px-10 lg:px-14 bg-void border-b border-line">
+      <div class="max-w-[1440px] mx-auto">
+
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-line reveal-fade">
+          <div>
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-lime mb-4">05 / Centerpiece Open-Source Case Study</p>
+            <h2 class="font-display font-extrabold uppercase text-[clamp(2.5rem,7vw,6.2rem)] leading-[0.9] tracking-[-0.04em]">
+              Shopizer <span class="font-serif italic font-normal lowercase text-lime">Lab</span>
+            </h2>
+            <p class="font-display text-lg sm:text-2xl text-bone/85 mt-3">
+              Checkout & Inventory Reservation Management
+            </p>
+          </div>
+          <div class="lg:text-right space-y-2">
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-muted">Open-source contribution · December 2026</p>
+            <div class="flex flex-wrap lg:justify-end gap-2">
+              <span class="font-mono text-xs px-3 py-1 border border-line rounded-full text-bone/80">Java</span>
+              <span class="font-mono text-xs px-3 py-1 border border-line rounded-full text-bone/80">Spring Boot</span>
+              <span class="font-mono text-xs px-3 py-1 border border-line rounded-full text-bone/80">Spring Data JPA</span>
+              <span class="font-mono text-xs px-3 py-1 border border-line rounded-full text-bone/80">Hibernate</span>
+              <span class="font-mono text-xs px-3 py-1 border border-line rounded-full text-bone/80">MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab Controls Bar -->
+        <div class="py-6 border-b border-line flex flex-wrap items-center justify-between gap-4">
+          <!-- Stage Depth Switcher -->
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs uppercase tracking-wider text-muted mr-1">Depth:</span>
+            <button id="shopizer-recruiter-btn" type="button" class="magnetic px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-lime text-void font-semibold transition-all" aria-pressed="true">
+              Recruiter Summary
+            </button>
+            <button id="shopizer-engineer-btn" type="button" class="magnetic px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider border border-line text-bone/80 hover:border-lime hover:text-lime transition-all" aria-pressed="false">
+              Engineering Deep-Dive
+            </button>
+          </div>
+
+          <!-- Live Simulation Trigger -->
+          <button id="simulate-race-btn" type="button" class="magnetic inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-bone text-void font-mono text-xs font-semibold uppercase tracking-widest hover:bg-lime transition-colors">
+            <span class="w-2 h-2 rounded-full bg-void"></span>
+            <span id="simulate-btn-label">Simulate Race Condition</span>
+          </button>
+        </div>
+
+        <!-- Interactive 7-Stage Stepper + Live Visual Stage -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left: 7-Step Navigation Rail -->
+          <div id="shopizer-steps" class="lg:col-span-4 flex flex-col divide-y divide-line border-y border-line">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Right: Interactive Visual Architecture Stage -->
+          <div class="lg:col-span-8 space-y-8">
+            <!-- Dynamic SVG/HTML Simulation Canvas -->
+            <div class="relative w-full rounded-3xl bg-surface border border-line p-6 sm:p-10 overflow-hidden min-h-[280px] flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-4 pb-5 border-b border-line/80">
+                <span id="sim-stage-tag" class="font-mono text-xs uppercase tracking-widest text-lime">Stage 01 / 07</span>
+                <span id="sim-status-pill" class="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-void border border-line text-bone/80">Ready</span>
+              </div>
+
+              <!-- Live Diagram Area -->
+              <div id="shopizer-diagram" class="py-8">
+                <!-- Populated dynamically by JS -->
+              </div>
+
+              <div class="pt-4 border-t border-line/80 flex flex-wrap items-center justify-between gap-3">
+                <button id="shopizer-prev" type="button" class="font-mono text-xs uppercase tracking-widest text-bone/70 hover:text-lime transition-colors">← Previous Stage</button>
+                <button id="shopizer-next" type="button" class="font-mono text-xs uppercase tracking-widest text-lime hover:text-bone transition-colors">Next Stage →</button>
+              </div>
+            </div>
+
+            <!-- Interactive Documentation Terminal -->
+            <div id="shopizer-terminal" class="terminal-shell w-full rounded-2xl bg-[#0B0B0A] border border-line overflow-hidden shadow-2xl">
+              <!-- Terminal Header -->
+              <div class="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 bg-[#141412] border-b border-line">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#3A3A35]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#3A3A35]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-lime/80"></span>
+                  <span class="font-mono text-[11px] sm:text-xs text-muted ml-2 truncate">
+                    eldhose@shopizer — docs-console
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span id="terminal-mode-badge" class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-lime">
+                    --recruiter
+                  </span>
+                  <span id="terminal-stage-badge" class="font-mono text-[10px] sm:text-xs text-muted">
+                    01/07
+                  </span>
+                </div>
+              </div>
+
+              <!-- Terminal Body -->
+              <div class="p-4 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed min-h-[260px] max-h-[420px] overflow-y-auto">
+                <!-- Command Line -->
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pb-3 mb-3 border-b border-line/60">
+                  <span class="text-lime font-semibold">eldhose@shopizer:~$</span>
+                  <span id="terminal-command" class="text-bone"></span>
+                </div>
+
+                <!-- Animated Output Lines -->
+                <div id="terminal-output" class="space-y-2.5 text-bone/90" aria-live="polite"></div>
+
+                <!-- Idle / Active Prompt -->
+                <div class="flex items-center gap-2 pt-4 mt-2">
+                  <span class="text-lime font-semibold">eldhose@shopizer:~$</span>
+                  <span class="terminal-cursor" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 6: SKILLS — Interactive Technical Constellation
+    ========================================================== -->
+    <section id="skills" class="relative w-full py-24 sm:py-32 px-5 sm:px-10 lg:px-14 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-line reveal-fade">
+          <div>
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-lime mb-4">06 / Technical Ecosystem</p>
+            <h2 class="font-display font-extrabold uppercase text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.94] tracking-[-0.03em]">
+              Core <span class="font-serif italic font-normal lowercase text-lime">Constellation</span>
+            </h2>
+          </div>
+
+          <!-- Certification Badge integrated organically -->
+          <div class="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-lime/50 bg-lime/5 self-start lg:self-auto">
+            <span class="w-2.5 h-2.5 rounded-full bg-lime"></span>
+            <span class="font-mono text-xs uppercase tracking-wider text-bone">
+              Certified: <strong class="text-lime">Claude Certified Developer – Foundations</strong> · Anthropic
+            </span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="skill-filters" class="flex flex-wrap items-center gap-2 py-8" role="tablist" aria-label="Skill category filters">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Constellation Interactive Stage -->
+        <div class="relative w-full rounded-3xl bg-surface border border-line p-6 sm:p-10 min-h-[430px] flex flex-col justify-between overflow-hidden">
+          <!-- SVG Connector Layer (Desktop) -->
+          <svg id="constellation-svg" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></svg>
+
+          <!-- Dominant Central Anchors + Orbiting Nodes -->
+          <div class="relative z-10 flex flex-col gap-10 my-auto">
+            <!-- Dominant Java & Spring Boot Centerpiece -->
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+              <button type="button" data-skill="Java" class="constellation-node magnetic px-8 sm:px-12 py-4 sm:py-6 rounded-full border-2 border-lime bg-lime text-void font-display font-extrabold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight shadow-2xl">
+                Java
+              </button>
+              <button type="button" data-skill="Spring Boot" class="constellation-node magnetic px-7 sm:px-11 py-4 sm:py-6 rounded-full border-2 border-bone bg-void text-bone font-display font-extrabold uppercase text-2xl sm:text-4xl lg:text-5xl tracking-tight hover:border-lime hover:text-lime">
+                Spring Boot
+              </button>
+            </div>
+
+            <!-- Surrounding Constellation Nodes -->
+            <div id="constellation-nodes" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-5xl mx-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Contextual Readout Bar -->
+          <div class="relative z-10 mt-10 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span id="skill-readout-cat" class="font-mono text-xs uppercase tracking-widest text-lime">Core Anchor</span>
+              <p id="skill-readout-title" class="font-display font-bold text-lg sm:text-xl text-bone">Java & Spring Boot — Primary Backend Ecosystem</p>
+            </div>
+            <p id="skill-readout-desc" class="font-mono text-xs sm:text-sm text-muted max-w-xl sm:text-right">
+              Hover or tap any node to inspect its role across backend architecture, messaging, persistence, and AI-assisted engineering.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 7: EDUCATION — Self-Drawing SVG Journey Through Time
+    ========================================================== -->
+    <section id="journey" class="relative w-full py-24 sm:py-36 px-5 sm:px-10 lg:px-14 bg-surface border-t border-line overflow-hidden">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="pb-14 border-b border-line reveal-fade">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-lime mb-4">07 / Academic Foundation</p>
+          <h2 class="font-display font-extrabold uppercase text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.94] tracking-[-0.03em]">
+            Journey Through <span class="font-serif italic font-normal lowercase text-lime">Time</span>
+          </h2>
+        </div>
+
+        <!-- Winding Self-Drawing SVG Path Stage -->
+        <div id="education-stage" class="relative mt-12 sm:mt-16 min-h-[680px]">
+          <!-- Progressive SVG line (Desktop) -->
+          <svg class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 h-full w-40 pointer-events-none" viewBox="0 0 160 800" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Base track -->
+            <path d="M 80 0 C 145 130, 15 260, 80 400 C 145 540, 15 670, 80 800" fill="none" stroke="#232320" stroke-width="2" />
+            <!-- Drawn lime path -->
+            <path id="education-svg-path" d="M 80 0 C 145 130, 15 260, 80 400 C 145 540, 15 670, 80 800" fill="none" stroke="#C8FF00" stroke-width="3" stroke-linecap="round" />
+          </svg>
+
+          <!-- Mobile vertical rail -->
+          <div class="md:hidden absolute left-4 top-0 bottom-0 w-px bg-line" aria-hidden="true">
+            <div id="education-mobile-fill" class="w-full bg-lime origin-top" style="height: 0%;"></div>
+          </div>
+
+          <div class="space-y-24 sm:space-y-32 relative z-10 py-6">
+            <!-- Milestone 1 -->
+            <article class="edu-milestone md:grid md:grid-cols-2 md:gap-24 items-center pl-12 md:pl-0 opacity-40 transition-all duration-700" data-threshold="0.15">
+              <div class="md:text-right">
+                <p class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl leading-none tracking-tighter text-bone edu-year">2020–24</p>
+              </div>
+              <div class="mt-4 md:mt-0">
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-line edu-dot md:hidden absolute left-[9.5px]"></span>
+                <p class="font-mono text-xs uppercase tracking-widest text-lime mb-2">School of Engineering, CUSAT</p>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-bone">B.Tech Information Technology</h3>
+                <p class="font-serif italic text-3xl sm:text-4xl text-lime mt-2">8.9 CGPA</p>
+              </div>
+            </article>
+
+            <!-- Milestone 2 -->
+            <article class="edu-milestone md:grid md:grid-cols-2 md:gap-24 items-center pl-12 md:pl-0 opacity-40 transition-all duration-700" data-threshold="0.48">
+              <div class="md:order-2 md:text-left">
+                <p class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl leading-none tracking-tighter text-bone edu-year">2018–20</p>
+              </div>
+              <div class="md:order-1 md:text-right mt-4 md:mt-0">
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-line edu-dot md:hidden absolute left-[9.5px]"></span>
+                <p class="font-mono text-xs uppercase tracking-widest text-lime mb-2">Naipunnya Public School</p>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-bone">Higher Secondary Education</h3>
+                <p class="font-serif italic text-3xl sm:text-4xl text-lime mt-2">93.4%</p>
+              </div>
+            </article>
+
+            <!-- Milestone 3 -->
+            <article class="edu-milestone md:grid md:grid-cols-2 md:gap-24 items-center pl-12 md:pl-0 opacity-40 transition-all duration-700" data-threshold="0.78">
+              <div class="md:text-right">
+                <p class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl leading-none tracking-tighter text-bone edu-year">2018</p>
+              </div>
+              <div class="mt-4 md:mt-0">
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-line edu-dot md:hidden absolute left-[9.5px]"></span>
+                <p class="font-mono text-xs uppercase tracking-widest text-lime mb-2">Naipunnya Public School</p>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-bone">Secondary Education</h3>
+                <p class="font-serif italic text-3xl sm:text-4xl text-lime mt-2">86.4%</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       SECTION 8: FOOTER — Iconic Electric Lime-Green Finale
+  ========================================================== -->
+  <footer id="contact" class="relative w-full bg-lime text-void pt-20 sm:pt-28 pb-10 sm:pb-14 px-5 sm:px-10 lg:px-14 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto flex flex-col justify-between gap-16">
+
+      <!-- Top micro bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-void/20 pb-6">
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold">
+          08 / Available For Conversations
+        </p>
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-wider">
+          Open to Java Developer roles · Remote / Hybrid / Open to relocation
+        </p>
+      </div>
+
+      <!-- Edge-to-Edge Headline -->
+      <div class="py-4 sm:py-6">
+        <h2 class="font-display font-extrabold uppercase text-[clamp(3.2rem,12.5vw,12rem)] leading-[0.84] tracking-[-0.04em] text-void">
+          <span class="block whitespace-nowrap">LET'S</span>
+          <span class="block font-serif italic font-normal lowercase text-[1.08em] leading-[0.86] pl-[6vw] sm:pl-[14vw]">build</span>
+          <span class="footer-together block w-full whitespace-nowrap text-[clamp(2rem,10.2vw,8.5rem)] leading-[0.9] tracking-[-0.065em]">TOGETHER</span>
+        </h2>
+      </div>
+
+      <!-- Action Row -->
+      <div class="flex flex-wrap items-center justify-between gap-6 border-t border-void/20 pt-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="Eldhose_Iype_Resume.pdf" download class="magnetic inline-flex items-center gap-3 px-8 py-4 rounded-full bg-void text-lime font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-void/90 transition-all shadow-xl"><span>Download Resume</span><span aria-hidden="true">↓</span></a>
+          <button type="button" data-copy-email class="magnetic inline-flex items-center gap-3 px-8 py-4 rounded-full bg-void text-lime font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-void/90 transition-all shadow-xl">
+            <span>Copy Email Address</span>
+            <span aria-hidden="true">⧉</span>
+          </button>
+          <a href="mailto:eldhoseiypeparavatty@gmail.com" class="magnetic inline-flex items-center gap-2 px-6 py-4 rounded-full border-2 border-void text-void font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-void hover:text-lime transition-all">
+            <span>Send Email</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <a href="#hero" class="magnetic inline-flex items-center justify-center w-14 h-14 rounded-full border-2 border-void text-void font-bold text-xl hover:bg-void hover:text-lime transition-all" aria-label="Back to top">
+          ↑
+        </a>
+      </div>
+
+      <!-- Honest Bottom Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-xs uppercase tracking-widest text-void/75">
+        <span>© 2026 Eldhose Iype · Kerala, India</span>
+        <span>Built with Precision & Zero Templates</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
